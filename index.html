@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity Sort - Unit 9 Social Issues</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="gravity-icon">&#127756;</div>
+    <h1>Gravity Sort</h1>
+    <p class="subtitle">Unit 9 - Social Issues | Sentence Builder</p>
+    <div class="start-info">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Words fall from above — click them in the correct sentence order!</li>
+        <li>The right panel shows which word to click next</li>
+        <li>Correct click = word lands in the tray below</li>
+        <li>Wrong click = word breaks, keeps falling</li>
+        <li>If all words fall before you finish, the sentence comes back later</li>
+        <li>Speed increases as you progress!</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startGame()">Launch</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen">
+    <div class="game-container">
+
+      <div class="top-bar">
+        <div>
+          <span class="stat-lbl">Progress</span>
+          <span class="stat-val" id="progress-val">0 / 14</span>
+        </div>
+        <span class="stat-lbl" id="mistakes-lbl">Mistakes: 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="game-layout">
+
+        <!-- LEFT: Drop zone + Trays -->
+        <div class="left-panel">
+          <div class="drop-zone" id="drop-zone"></div>
+          <div class="tray-area">
+            <div class="tray-label">&#9660; Landing Trays</div>
+            <div class="tray-slots" id="tray-slots"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Hints + Feedback + Next -->
+        <div class="right-panel">
+          <div class="vocab-hint">
+            <div class="hint-label">Vocabulary</div>
+            <div class="hint-word" id="hint-word"></div>
+            <div class="hint-def" id="hint-def"></div>
+          </div>
+          <div class="order-hint">
+            <div class="oh-label">Click next</div>
+            <div class="oh-next" id="order-next"></div>
+            <div class="oh-num" id="order-num"></div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <button class="next-btn" id="next-btn" onclick="nextRound()">Next Sentence</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="end-screen">
+    <div class="end-card">
+      <div class="trophy" id="end-emoji">&#127942;</div>
+      <h2>Gravity Defied!</h2>
+      <p class="end-sub">All 14 sentences sorted before gravity won!</p>
+      <div class="end-stats">
+        <div class="end-stat">
+          <div class="stat-num" id="final-completed">14</div>
+          <div class="stat-label">Sorted</div>
+        </div>
+        <div class="end-stat">
+          <div class="stat-num" id="final-mistakes">0</div>
+          <div class="stat-label">Mistakes</div>
+        </div>
+      </div>
+      <div class="vocab-review">
+        <h4>Vocabulary Review</h4>
+        <table class="vocab-table">
+          <thead><tr><th>Word</th><th>Meaning</th><th>Sentence</th><th></th></tr></thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+      <button class="btn" onclick="startGame()">Play Again</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
